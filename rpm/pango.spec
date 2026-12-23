@@ -1,9 +1,9 @@
 Name:       pango
 Summary:    System for layout and rendering of internationalized text
-Version:    1.51.1
+Version:    1.59.0
 Release:    1
 License:    LGPLv2+
-URL:        http://www.pango.org
+URL:        https://github.com/sailfishos/pango
 Source0:    %{name}-%{version}.tar.xz
 Requires(post): /sbin/ldconfig
 Requires(postun): /sbin/ldconfig
@@ -50,18 +50,15 @@ for the pango package.
 %install
 %meson_install
 
-%post
-/sbin/ldconfig
+%post -p /sbin/ldconfig
 
 %postun -p /sbin/ldconfig
 
 %files
-%defattr(-,root,root,-)
 %license COPYING
 %{_libdir}/libpango*-*.so.*
 
 %files devel
-%defattr(-,root,root,-)
 %{_bindir}/pango-view
 %{_bindir}/pango-list
 %{_bindir}/pango-segmentation
